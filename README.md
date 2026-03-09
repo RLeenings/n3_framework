@@ -12,7 +12,7 @@ We introduce the Nearest Neighbor Normativity (N³) framework, designed to parse
 In group-level analyses, the N³ biomarker shows the largest effect sizes in the detection of Mild Cognitive Impairment, Alzheimer’s Disease, and Frontotemporal Dementia. Similarly, the N³ biomarker achieves the highest predictive performance in the classification of neurodegenerative diseases on a single subject level. Notably, the N$^3$ estimates remain stable across age and robust to compositional changes in the reference sample. Finally, correlation analyses indicate that it captures distinct and complementary aspects of brain structural variation compared to existing approaches.
 
 **Conclusions:**
-Our findings underscore that rethinking normativity assessments to explicitly accommodate natural inter-individual variability can advance our collective efforts toward truly personalized patient care.
+Our findings underscore that rethinking normativity assessments to explicitly accommodate natural inter-individual variability can improve the detection of disease signal and advance our collective efforts toward truly personalized patient care.
 
 
 
@@ -21,10 +21,10 @@ Our findings underscore that rethinking normativity assessments to explicitly ac
 
 You can provide your data as csv files. All of the files are expected to entail the variables specified in shared.py 
 `BRAIN_MEASURES = ["TIV", "GM", "WM", "CSF", "WMH"] `
-For all other covariates, you can specify the column names, within a specifications object (see below). Default column names are ~age~, ~sex~ and ~site~.
+For all other covariates, you can specify the column names, within a specifications object (see below). Default column names are *age*, *sex* and *site*.
 
 #### Demonstration Data
-For simplicity, you can go into the data folder and run the file ~create_demo_data.py~.
+For simplicity, you can go into the data folder and run the file *create_demo_data.py*.
 
 
 #### Training Data
@@ -45,7 +45,7 @@ class KNNTrainData(Specifications):
 
 
 #### Test Data 
-Please go in to the data folder and setup your data structure. For simplicity, you can go to ~data/__init__.py~ and provide your DataLoader object there. 
+Please go in to the data folder and setup your data structure. For simplicity, you can go to *data/__init__.py* and provide your DataLoader object there. 
 Once you have specified this, you can import your DataLoader object everywhere and the rest is autommated.
 
 ```
@@ -82,13 +82,13 @@ class OASISDataLoader(DataLoader):
 
 
 ### Training
-Once, you setup your data, you can train the algorithm by running ~knn/train_knn.py~.
+Once, you setup your data, you can train the algorithm by running *knn/train_knn.py*.
 
 ### Testing
 For testing, you can use your DataLoader object. 
 
-**Scoring**: To score your data, import your DataLoader and insert it into the list in ~knn/apply_knn.py~, then run the file. An extended CSV will be stored into the path you specified. 
+**Scoring**: To score your data, import your DataLoader and insert it into the list in *knn/apply_knn.py*, then run the file. An extended CSV will be stored into the path you specified. 
 
-**Statistical Anlyses:** To run the statistical analyses, import your DataLoader and insert it into the list in ~correlation/correlate_knn.py~, then run the file. Outputs will be given under the ~RESULT_PATH~ you specified in shared.py, under ~correlation~. 
+**Statistical Anlyses:** To run the statistical analyses, import your DataLoader and insert it into the list in *correlation/correlate_knn.py*, then run the file. Outputs will be given under the *RESULT_PATH* you specified in shared.py, under *correlation*. 
 
-**Machine Learning:** For the Machine Learning analyses, import your DataLoader and insert it into the list in ~ml/knn_ml.py~, then run the file. Outputs will be given under the ~RESULT_PATH~ you specified in ~shared.py~. 
+**Machine Learning:** For the Machine Learning analyses, import your DataLoader and insert it into the list in *ml/knn_ml.py*, then run the file. Outputs will be given under the *RESULT_PATH* you specified in *shared.py*. 
