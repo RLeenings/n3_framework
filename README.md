@@ -30,7 +30,7 @@ For simplicity, you can go into the data folder and run the file *create_demo_da
 #### Training Data
 Within shared.py setup your normative reference data. 
 ```
-KNN_TRAIN_DATA = DATA_FOLDER.joinpath('merged_studies.csv')
+KNN_TRAIN_DATA = DATA_FOLDER.joinpath('train_data.csv')
 class KNNTrainData(Specifications):
 
     def __init__(self, name):
@@ -45,7 +45,7 @@ class KNNTrainData(Specifications):
 
 
 #### Test Data 
-Please go in to the data folder and setup your data structure. For simplicity, you can go to *data/__init__.py* and provide your DataLoader object there. 
+Please go in to the data folder and setup your data structure. For simplicity, you can go to `data/__init__.py` and provide your DataLoader object there. 
 Once you have specified this, you can import your DataLoader object everywhere and the rest is autommated.
 
 ```
@@ -82,13 +82,13 @@ class OASISDataLoader(DataLoader):
 
 
 ### Training
-Once, you setup your data, you can train the algorithm by running *knn/train_knn.py*.
+Once, you setup your data, you can train the algorithm by running `knn/train_knn.py`.
 
 ### Testing
 For testing, you can use your DataLoader object. 
 
-**Scoring**: To score your data, import your DataLoader and insert it into the list in *knn/apply_knn.py*, then run the file. An extended CSV will be stored into the path you specified. 
+**Scoring**: To score your data, import your DataLoader and insert it into the list in `knn/apply_knn.py`, then run the file. An extended CSV will be stored into the path you specified. 
 
-**Statistical Anlyses:** To run the statistical analyses, import your DataLoader and insert it into the list in *correlation/correlate_knn.py*, then run the file. Outputs will be given under the *RESULT_PATH* you specified in shared.py, under *correlation*. 
+**Statistical Anlyses:** To run the statistical analyses, import your DataLoader and insert it into the list in `correlation/correlate_knn.py`, then run the file. Outputs will be given under the *RESULT_PATH* you specified in shared.py, under *correlation*. 
 
-**Machine Learning:** For the Machine Learning analyses, import your DataLoader and insert it into the list in *ml/knn_ml.py*, then run the file. Outputs will be given under the *RESULT_PATH* you specified in *shared.py*. 
+**Machine Learning:** For the Machine Learning analyses, import your DataLoader and insert it into the list in `ml/knn_ml.py`, then run the file. Outputs will be given under the *RESULT_PATH* you specified in *shared.py*. 
