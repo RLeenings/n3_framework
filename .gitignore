@@ -1,6 +1,12 @@
 results/
 tmp/
 output/
+*.csv
+*.txt
+Models/
+cache/
+cacheDND/
+
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
